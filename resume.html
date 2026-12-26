@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resume of Shiv Srivastava — Full-Stack Software Engineer specializing in React, Next.js, TypeScript, Node.js, and AWS.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<title>Shiv Srivastava — Full-Stack Software Engineer | Resume</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='27' font-weight='700' fill='white'%3ESS%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Theme tokens — change colors, spacing, spine width, and radii here.
+   ========================================================================== */
+:root {
+  /* Palette */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-muted: #f3f4f6;
+  --ink: #111827;
+  --ink-soft: #374151;
+  --muted: #4b5563;
+  --faint: #5f6b7a;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-deep: #0b4f4a;
+  --accent-soft: #e8f5f2;
+  --accent-tint: #f1faf8;
+  --accent-border: #b9ded8;
+
+  /* Typography */
+  --font-sans: "Inter", "Inter var", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout & rhythm */
+  --container: 1000px;
+  --gutter-x: 24px;
+  --space-section: 72px;
+
+  /* Shape & elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgba(17, 24, 39, .04), 0 4px 14px rgba(17, 24, 39, .04);
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, .04), 0 10px 28px rgba(17, 24, 39, .055);
+  --shadow-card-hover: 0 2px 4px rgba(17, 24, 39, .05), 0 16px 34px rgba(17, 24, 39, .08);
+
+  /* Timeline geometry */
+  --spine-width: 2px;
+  --node-size: 16px;
+  --timeline-gap: 56px;
+  --rail-offset: 4px;
+
+  --ease: cubic-bezier(.2, .65, .3, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 340px at 50% -140px, rgba(15, 118, 110, .09), transparent 70%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+a {
+  color: var(--accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .2s var(--ease);
+}
+a:hover { color: var(--accent-deep); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, p, ul, ol { margin-top: 0; }
+
+code {
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: .86em;
+  color: var(--ink-soft);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
+
+.icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nowrap { white-space: nowrap; }
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  font-size: .9rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 16px; color: #fff; }
+
+.page {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--container) + (var(--gutter-x) * 2));
+  margin: 0 auto;
+  padding: 0 var(--gutter-x) 44px;
+}
+
+/* ==========================================================================
+   Masthead & contact strip
+   ========================================================================== */
+.masthead {
+  position: relative;
+  padding: 66px 0 24px;
+  text-align: center;
+}
+
+.print-btn {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: color .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease), transform .2s var(--ease);
+}
+.print-btn:hover {
+  color: var(--accent-strong);
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+.print-btn:active { transform: translateY(0); }
+.print-btn .icon { font-size: 1rem; }
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.role {
+  margin: 14px 0 0;
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  text-wrap: balance;
+}
+
+.specialties {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 0;
+  max-width: 780px;
+  margin: 12px auto 0;
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.specialties .sep { margin: 0 9px; color: var(--accent); font-weight: 700; }
+
+.contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 4px;
+  max-width: 100%;
+  margin: 6px auto 0;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  font-size: .83rem;
+  font-weight: 550;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+}
+.contact-item .icon { width: 15px; height: 15px; color: var(--accent-strong); }
+a.contact-item:hover { color: var(--accent-deep); background: var(--accent-soft); }
+.contact-item--static { color: var(--muted); }
+.contact-item--static .icon { color: var(--accent); }
+
+/* ==========================================================================
+   Sections & headings
+   ========================================================================== */
+main { display: block; }
+
+.section {
+  margin-top: var(--space-section);
+  scroll-margin-top: 24px;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: .7rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.section-kicker::before,
+.section-kicker::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--accent-border);
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.8vw, 1.95rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Professional summary
+   ========================================================================== */
+.summary-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 68ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.summary-wrap p {
+  margin: 0;
+  font-size: .96rem;
+  line-height: 1.68;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.summary-wrap .summary-lead {
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.summary-wrap .summary-status {
+  margin-top: 2px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+/* ==========================================================================
+   Cards (shared language for jobs, projects, credentials)
+   ========================================================================== */
+.resume-card {
+  position: relative;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+@media (hover: hover) {
+  .resume-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.card-heading { flex: 1 1 220px; min-width: 0; }
+
+.card-title {
+  margin: 0;
+  font-size: 1.27rem;
+  font-weight: 720;
+  line-height: 1.28;
+  letter-spacing: -.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.card-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 7px;
+  margin: 5px 0 0;
+  font-size: .93rem;
+  font-weight: 620;
+  line-height: 1.45;
+  color: var(--accent-strong);
+}
+.card-org .org-sep { color: var(--accent-border); font-weight: 500; }
+.card-org a { color: inherit; text-decoration-color: var(--accent-border); }
+.card-org a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+
+.badge-row {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  font-size: .67rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+}
+.badge .icon { width: 12px; height: 12px; stroke-width: 2; }
+.badge--neutral {
+  color: var(--ink-soft);
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .83rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.meta-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.meta-list .icon { width: 14px; height: 14px; color: var(--accent); stroke-width: 1.9; }
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .92rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.bullet-list li {
+  position: relative;
+  padding-left: 18px;
+  text-wrap: pretty;
+}
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.bullet-list strong { color: var(--ink); font-weight: 680; }
+.bullet-list .metric { color: var(--accent-strong); font-weight: 720; }
+
+/* ==========================================================================
+   Experience — alternating center-spine timeline
+   ========================================================================== */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  width: var(--spine-width);
+  background: linear-gradient(180deg, transparent 0%, var(--border-strong) 4%, var(--border-strong) 96%, transparent 100%);
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  width: calc(50% - (var(--timeline-gap) / 2));
+}
+.timeline-item:nth-child(odd) { margin-right: auto; }
+.timeline-item:nth-child(even) { margin-left: auto; }
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  z-index: 2;
+  width: var(--node-size);
+  height: var(--node-size);
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 4px var(--accent-border);
+}
+.timeline-item:nth-child(odd)::before {
+  right: calc(-1 * (var(--timeline-gap) / 2) - (var(--node-size) / 2));
+}
+.timeline-item:nth-child(even)::before {
+  left: calc(-1 * (var(--timeline-gap) / 2) - (var(--node-size) / 2));
+}
+
+/* Short horizontal connector from each card to the center spine. */
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: calc(26px + (var(--node-size) / 2));
+  z-index: 0;
+  width: calc(var(--timeline-gap) / 2);
+  height: 1px;
+  background: var(--border-strong);
+}
+.timeline-item:nth-child(odd)::after { right: calc(-1 * (var(--timeline-gap) / 2)); }
+.timeline-item:nth-child(even)::after { left: calc(-1 * (var(--timeline-gap) / 2)); }
+
+.timeline-card { z-index: 1; }
+
+/* ==========================================================================
+   Key projects — 2-column card grid
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.project-card--wide { grid-column: 1 / -1; }
+.project-card .card-title { font-size: 1.2rem; }
+.project-card .bullet-list { margin-bottom: 18px; }
+
+.project-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pill-label {
+  margin-right: 2px;
+  font-size: .65rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  font-size: .76rem;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 11px;
+  font-size: .79rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--accent-strong);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  transition: color .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.link-pill .icon { width: 13px; height: 13px; stroke-width: 2; }
+.link-pill:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+.link-pill--long { border-radius: 14px; }
+
+/* ==========================================================================
+   Technical skills — labelled rows of chips
+   ========================================================================== */
+.skills-panel {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.skill-row {
+  display: grid;
+  grid-template-columns: 194px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-row:last-child { border-bottom: 0; }
+
+.skill-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding-top: 3px;
+  font-size: .8rem;
+  font-weight: 720;
+  line-height: 1.45;
+  letter-spacing: .005em;
+  color: var(--ink);
+}
+.skill-label::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 3px;
+  height: 15px;
+  margin-top: 1px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-tags .tag { white-space: normal; }
+
+/* ==========================================================================
+   Certifications & education — single left-rail timeline
+   ========================================================================== */
+.credentials-timeline {
+  --rail-offset: 6px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.credentials-timeline::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: calc(var(--rail-offset) + (var(--node-size) / 2) - (var(--spine-width) / 2));
+  width: var(--spine-width);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--border-strong) 10%, var(--border-strong) 92%, transparent 100%);
+  border-radius: 2px;
+}
+
+.credential-item {
+  position: relative;
+  padding-left: calc(var(--rail-offset) + var(--node-size) + 28px);
+}
+.credential-item::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: var(--rail-offset);
+  z-index: 2;
+  width: var(--node-size);
+  height: var(--node-size);
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 4px var(--accent-border);
+}
+.credential-item--degree::before {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.credential-card { padding: 22px 26px; }
+.credential-card .card-title { font-size: 1.14rem; }
+
+.credential-summary {
+  margin: 11px 0 0;
+  font-size: .9rem;
+  line-height: 1.63;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.credential-summary em { color: var(--ink-soft); font-style: normal; font-weight: 600; }
+
+.credential-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.credential-footer .meta-list { margin: 0; }
+
+.page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 58px;
+  padding-top: 20px;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--faint);
+  border-top: 1px solid var(--border);
+}
+.page-footer p { margin: 0; }
+.page-footer strong { color: var(--ink-soft); font-weight: 650; }
+
+/* ==========================================================================
+   Responsive — tablet & mobile
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --gutter-x: 18px;
+    --space-section: 54px;
+  }
+
+  .page { padding-bottom: 32px; }
+
+  .masthead { padding: 66px 0 22px; }
+  .print-btn { top: 14px; right: 0; padding: 8px 12px; font-size: .78rem; }
+  .masthead h1 { font-size: clamp(2.35rem, 11vw, 3.1rem); letter-spacing: -.04em; }
+  .role { margin-top: 11px; font-size: .82rem; letter-spacing: .13em; }
+  .specialties { font-size: .84rem; }
+  .specialties .sep { margin: 0 7px; }
+
+  .contact-strip { gap: 0 2px; margin-top: 8px; padding: 8px 6px; border-radius: 18px; }
+  .contact-item { gap: 6px; padding: 6px 9px; font-size: .8rem; }
+
+  .section-heading { gap: 5px; margin-bottom: 24px; }
+  .section-kicker { font-size: .67rem; }
+  .summary-wrap { gap: 10px; }
+  .summary-wrap .summary-lead { font-size: 1rem; }
+  .summary-wrap p { font-size: .93rem; line-height: 1.65; }
+
+  .resume-card, .timeline-card { padding: 22px 20px; border-radius: 16px; }
+  .card-title { font-size: 1.18rem; }
+  .card-org { font-size: .9rem; }
+  .badge { padding: 4px 9px; font-size: .64rem; }
+  .meta-list { gap: 4px 12px; font-size: .8rem; }
+  .bullet-list { gap: 7px; font-size: .9rem; }
+
+  /* Collapse the alternating timeline into a single left-aligned rail. */
+  .timeline { gap: 18px; padding: 2px 0; }
+  .timeline::before {
+    top: 20px;
+    bottom: 20px;
+    left: calc(var(--rail-offset) + (var(--node-size) / 2) - (var(--spine-width) / 2));
+    transform: none;
+  }
+  .timeline-item,
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+    padding-left: calc(var(--rail-offset) + var(--node-size) + 20px);
+  }
+  .timeline-item::before,
+  .timeline-item:nth-child(odd)::before,
+  .timeline-item:nth-child(even)::before {
+    top: 22px;
+    right: auto;
+    left: var(--rail-offset);
+  }
+  .timeline-item::after { display: none; }
+
+  .projects-grid { grid-template-columns: 1fr; gap: 18px; }
+  .project-card--wide { grid-column: auto; }
+  .project-card .bullet-list { margin-bottom: 16px; }
+
+  .skill-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; }
+  .skill-tags .tag { white-space: normal; }
+
+  .credentials-timeline { --rail-offset: 2px; gap: 16px; }
+  .credentials-timeline::before { top: 22px; bottom: 22px; }
+  .credential-item { padding-left: calc(var(--rail-offset) + var(--node-size) + 18px); }
+  .credential-item::before { top: 21px; }
+  .credential-card { padding: 20px 18px; }
+  .credential-card .card-title { font-size: 1.08rem; }
+  .credential-footer { justify-content: flex-start; }
+
+  .page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 44px;
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-item { gap: 5px; padding: 5px 7px; font-size: .77rem; }
+  .resume-card, .timeline-card { padding: 20px 16px; }
+  .credential-card { padding: 18px 16px; }
+  .skill-row { padding: 15px; }
+  .badge-row { justify-content: flex-start; }
+}
+
+/* ==========================================================================
+   Print / Save as PDF
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 8mm 11mm;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-muted: #ffffff;
+    --ink: #111827;
+    --ink-soft: #1f2937;
+    --muted: #374151;
+    --faint: #4b5563;
+    --border: #d1d5db;
+    --border-strong: #9ca3af;
+    --accent: #0f766e;
+    --accent-strong: #115e59;
+    --accent-soft: #ffffff;
+    --accent-tint: #ffffff;
+    --accent-border: #9ca3af;
+    --shadow-soft: none;
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --space-section: 12px;
+    --node-size: 14px;
+  }
+
+  html, body { background: #ffffff !important; }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #111827;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page { max-width: none; margin: 0; padding: 0; }
+  .print-btn, .skip-link, .no-print { display: none !important; }
+
+  /* Header */
+  .masthead { padding: 0 0 8px; }
+  .masthead h1 { font-size: 30pt; letter-spacing: -.04em; }
+  .role { margin-top: 5px; font-size: 9.5pt; letter-spacing: .13em; }
+  .specialties { margin-top: 5px; font-size: 8.6pt; }
+  .specialties .sep { margin: 0 6px; }
+
+  .contact-strip {
+    gap: 0 2px;
+    margin-top: 8px;
+    padding: 4px 6px;
+    background: transparent !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+  }
+  .contact-item {
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 8.2pt;
+    color: #111827 !important;
+    background: transparent !important;
+  }
+  .contact-item .icon { width: 11px; height: 11px; }
+  .contact-item .icon--brand { width: 10px; height: 10px; }
+
+  /* Sections */
+  .section { margin-top: var(--space-section); }
+  .section-heading {
+    gap: 1px;
+    margin-bottom: 8px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .section-kicker { font-size: 6.8pt; }
+  .section-kicker::before, .section-kicker::after { width: 16px; }
+  .section-heading h2 { font-size: 14.5pt; }
+
+  .summary-wrap { gap: 4px; }
+  .summary-wrap p { font-size: 8.9pt; line-height: 1.48; }
+  .summary-wrap .summary-lead { font-size: 9.5pt; line-height: 1.48; }
+  .summary-wrap .summary-status { margin-top: 0; font-size: 8.7pt; }
+
+  /* Cards: no shadows or tinted fills */
+  .resume-card,
+  .resume-card:hover {
+    padding: 8px 11px;
+    background: transparent !important;
+    border: 1px solid #c4cad2 !important;
+    border-radius: 7px;
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .card-head { gap: 4px 8px; }
+  .card-heading { flex-basis: 160px; }
+  .card-title { font-size: 11.5pt; line-height: 1.25; }
+  .card-org { margin-top: 1px; font-size: 8.8pt; }
+  .badge-row { gap: 4px; }
+  .badge {
+    gap: 3px;
+    padding: 2px 6px;
+    font-size: 6.5pt;
+    color: #115e59 !important;
+    background: transparent !important;
+    border: 1px solid #9ca3af !important;
+  }
+  .badge--neutral { color: #1f2937 !important; }
+  .badge .icon { width: 9px; height: 9px; }
+
+  .meta-list { gap: 2px 10px; margin-top: 5px; font-size: 7.9pt; }
+  .meta-list .icon { width: 10px; height: 10px; }
+
+  .bullet-list { gap: 2px; margin-top: 6px; font-size: 8.6pt; line-height: 1.42; }
+  .bullet-list li {
+    padding-left: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    orphans: 2;
+    widows: 2;
+  }
+  .bullet-list li::before {
+    top: .56em;
+    left: 1px;
+    width: 4px;
+    height: 4px;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .bullet-list .metric, .bullet-list strong { color: #111827 !important; }
+  .bullet-list code, .credential-summary code {
+    padding: 0 2px;
+    font-size: .9em;
+    color: #1f2937 !important;
+    background: transparent !important;
+    border: 1px solid #c4cad2 !important;
+  }
+
+  /* Timelines: full-width cards on a continuous left rail that survives page breaks. */
+  .timeline[role="list"],
+  .credentials-timeline[role="list"] {
+    display: block;
+    gap: 0;
+    padding: 0 0 0 16px !important;
+  }
+  .timeline::before,
+  .credentials-timeline::before { display: none !important; }
+
+  .timeline-item,
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even),
+  .credential-item {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 0 26px !important;
+    border-left: var(--spine-width) solid #c4cad2;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .timeline-item .resume-card,
+  .credential-item .resume-card { margin-bottom: 7px; }
+  .timeline-item:last-child .resume-card,
+  .credential-item:last-child .resume-card { margin-bottom: 0; }
+
+  .timeline-item::before,
+  .timeline-item:nth-child(odd)::before,
+  .timeline-item:nth-child(even)::before,
+  .credential-item::before {
+    top: 15px !important;
+    right: auto !important;
+    left: calc(-1 * (var(--node-size) / 2) - (var(--spine-width) / 2)) !important;
+    width: var(--node-size) !important;
+    height: var(--node-size) !important;
+    background: var(--accent) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 0 1px var(--accent) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .credential-item--degree::before {
+    background: #ffffff !important;
+    border-color: var(--accent) !important;
+  }
+  .timeline-item::after { display: none !important; }
+
+  .timeline-card { padding: 8px 11px !important; }
+
+  /* Projects */
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .project-card--wide { grid-column: 1 / -1; }
+  .project-card .card-title { font-size: 11pt; }
+  .project-card .bullet-list { margin-bottom: 8px; }
+  .project-footer { gap: 5px; padding-top: 7px; border-top: 1px dashed #c4cad2; }
+  .tag-list, .skill-tags { gap: 3px; }
+  .pill-label { font-size: 6.2pt; }
+  .tag {
+    padding: 2px 6px;
+    font-size: 7.1pt;
+    color: #1f2937 !important;
+    background: transparent !important;
+    border: 1px solid #c4cad2 !important;
+  }
+  .link-row { gap: 4px; }
+  .link-pill {
+    gap: 3px;
+    padding: 2px 6px;
+    font-size: 7.4pt;
+    color: #115e59 !important;
+    background: transparent !important;
+    border: 1px solid #9ca3af !important;
+  }
+  .link-pill .icon { width: 9px; height: 9px; }
+  .link-pill--long { border-radius: 6px; }
+
+  /* Skills: start a clean page so the panel and credentials stay together. */
+  #skills { break-before: page; page-break-before: always; }
+  .skills-panel {
+    background: transparent !important;
+    border: 1px solid #c4cad2 !important;
+    border-radius: 7px;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .skill-row {
+    grid-template-columns: 98px minmax(0, 1fr);
+    gap: 8px;
+    padding: 3px 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .skill-label { gap: 5px; padding-top: 2px; font-size: 7.2pt; line-height: 1.35; }
+  .skill-label::before {
+    width: 2px;
+    height: 10px;
+    margin-top: 1px;
+    background: var(--accent) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Credentials */
+  .credential-card { padding: 8px 11px !important; }
+  .credential-card .card-title { font-size: 10.6pt; }
+  .credential-summary { margin-top: 3px; font-size: 8.3pt; line-height: 1.4; }
+  .credential-footer { gap: 4px 10px; margin-top: 5px; }
+
+  .page-footer { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .card-org a { color: var(--accent-strong) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to resume content</a>
+
+<!-- Inline icon sprite (no external assets) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="M12 2.5 14.6 5l3.5.2.9 3.4 2.7 2.3-1.5 3.2.5 3.5-3.4.9-2 2.9-3.3-1.2-3.3 1.2-2-2.9-3.4-.9.5-3.5L2.8 11l2.7-2.3.9-3.4L10 5l2-2.5Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c3.2 2.7 8.8 2.7 12 0v-4.5M22 9v6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+
+<div class="page">
+
+  <!-- ======================================================================
+       1. HEADER — replace name, role, and specialty line here.
+       ====================================================================== -->
+  <header class="masthead">
+    <button class="print-btn no-print" type="button" data-print aria-label="Print or save this resume as a PDF">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>
+      <span>Print / Save PDF</span>
+    </button>
+    <h1>Shiv Srivastava</h1>
+    <p class="role">Full-Stack Software Engineer</p>
+    <p class="specialties" aria-label="Core technologies and focus areas">
+      <span>React</span><span class="sep" aria-hidden="true">·</span>
+      <span>Next.js</span><span class="sep" aria-hidden="true">·</span>
+      <span>TypeScript</span><span class="sep" aria-hidden="true">·</span>
+      <span>Node.js</span><span class="sep" aria-hidden="true">·</span>
+      <span>AWS</span>
+      <span class="sep" aria-hidden="true">|</span>
+      <span>SaaS, APIs &amp; Real-Time Systems</span>
+    </p>
+  </header>
+
+  <!-- ======================================================================
+       2. CONTACT DETAILS — swap email, phone, location, and profile URLs here.
+       External links open in a new tab.
+       ====================================================================== -->
+  <section class="contact-strip" aria-label="Contact details">
+    <span class="contact-item contact-item--static">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+      India
+    </span>
+    <a class="contact-item" href="mailto:srivastava.shiv@yahoo.co.in">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
+      srivastava.shiv@yahoo.co.in
+    </a>
+    <span class="contact-item contact-item--static">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
+      +91 xxxxxx0861
+    </span>
+    <a class="contact-item" href="https://www.linkedin.com/in/shiv-srivastava" target="_blank" rel="noopener noreferrer">
+      <svg class="icon icon--brand" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>
+      linkedin.com/in/shiv-srivastava<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <a class="contact-item" href="https://github.com/1983shiv" target="_blank" rel="noopener noreferrer">
+      <svg class="icon icon--brand" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+      github.com/1983shiv<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <a class="contact-item" href="https://advikprep.com" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>
+      advikprep.com<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <a class="contact-item" href="https://adviklabs.com" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>
+      adviklabs.com<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </section>
+
+  <main id="main">
+
+    <!-- ====================================================================
+         3. PROFESSIONAL SUMMARY — edit the paragraphs below.
+         Keep the lead paragraph short; status line is optional.
+         ==================================================================== -->
+    <section id="summary" class="section" aria-labelledby="summary-title">
+      <div class="section-heading">
+        <p class="section-kicker">01 · Profile</p>
+        <h2 id="summary-title">Professional Summary</h2>
+      </div>
+      <div class="summary-wrap">
+        <p class="summary-lead">Full-Stack Software Engineer with experience building SaaS platforms, APIs, real-time systems, and AI-enabled web applications using React, Next.js, TypeScript, Node.js, AWS, and WordPress.</p>
+        <p>I take products from architecture and development through testing, CI/CD, deployment, and maintenance. My experience includes multi-tenant SaaS platforms, serverless applications, WordPress plugin ecosystems, e-commerce automation, and AI-enabled product features.</p>
+        <p>Completed Anthropic Academy training on integrating and deploying Claude through Amazon Bedrock, covering API implementation, tool use, RAG pipelines, agents, and production-ready AI applications on AWS.</p>
+        <p class="summary-status">Currently preparing for the AWS Certified Solutions Architect – Associate <span class="nowrap">(SAA-C03)</span> certification.</p>
+      </div>
+    </section>
+
+        <!-- ====================================================================
+         4. PROFESSIONAL EXPERIENCE — alternating center-spine timeline.
+         To add a role, duplicate one <li class="timeline-item"> block.
+         Cards alternate left/right automatically; they stack on a single
+         left rail below 768px. Badge examples: Full-time, Part-time, Freelance.
+         ==================================================================== -->
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <p class="section-kicker">02 · Experience</p>
+        <h2 id="experience-title">Professional Experience</h2>
+      </div>
+
+      <ol class="timeline timeline--alternating" role="list">
+
+        <!-- Role 1 -->
+        <li class="timeline-item">
+          <article class="resume-card timeline-card" aria-labelledby="exp-1-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="exp-1-title">Full Stack Developer</h3>
+                <p class="card-org">Ellyptech</p>
+              </div>
+              <span class="badge">Freelance</span>
+            </header>
+            <ul class="meta-list" role="list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                <span><time datetime="2025-03">Mar 2025</time> – <time datetime="2025-08">Aug 2025</time></span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span>Remote</span>
+              </li>
+            </ul>
+            <ul class="bullet-list" role="list">
+              <li>Built and maintained full-stack applications using Next.js, React, TypeScript, Node.js, Express, and NestJS.</li>
+              <li>Architected and deployed a real-time auction platform on AWS using Lambda, AppSync, DynamoDB, Cognito, SES, and CDK.</li>
+              <li>Designed event-driven APIs for real-time bidding, notifications, and auction lifecycle updates using GraphQL subscriptions.</li>
+              <li>Implemented CI/CD pipelines with GitHub Actions and AWS for automated testing and deployment.</li>
+              <li>Improved build and deployment efficiency by <strong class="metric">approximately 30%</strong>.</li>
+              <li>Implemented unit and end-to-end testing using Jest, React Testing Library, Cypress, and Playwright to improve release quality and reduce regressions.</li>
+            </ul>
+          </article>
+        </li>
+
+        <!-- Role 2 -->
+        <li class="timeline-item">
+          <article class="resume-card timeline-card" aria-labelledby="exp-2-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="exp-2-title">WordPress Developer</h3>
+                <p class="card-org">HeroThemes (Heroic Media Ltd)</p>
+              </div>
+              <span class="badge">Full-time</span>
+            </header>
+            <ul class="meta-list" role="list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                <span><time datetime="2024-03">Mar 2024</time> – <time datetime="2025-02">Feb 2025</time></span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span>Remote</span>
+              </li>
+            </ul>
+            <ul class="bullet-list" role="list">
+              <li>Developed <strong class="metric">15+ custom modules</strong> and Gutenberg blocks for the HT Knowledge Base WordPress plugin.</li>
+              <li>Built integrations with WPForms and Formidable Forms.</li>
+              <li>Diagnosed and resolved recurring plugin conflicts through systematic debugging and compatibility analysis, reducing conflict incidents by <strong class="metric">40%</strong>.</li>
+              <li>Implemented Bitbucket CI/CD with AWS S3 artifact storage for automated feature-branch deployments.</li>
+            </ul>
+          </article>
+        </li>
+
+        <!-- Role 3 -->
+        <li class="timeline-item">
+          <article class="resume-card timeline-card" aria-labelledby="exp-3-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="exp-3-title">WordPress Developer</h3>
+                <p class="card-org">Garment Printing</p>
+              </div>
+              <span class="badge">Full-time</span>
+            </header>
+            <ul class="meta-list" role="list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                <span><time datetime="2023-02">Feb 2023</time> – <time datetime="2024-02">Feb 2024</time></span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span>Remote</span>
+              </li>
+            </ul>
+            <ul class="bullet-list" role="list">
+              <li>Led a full website redesign and performance-optimization initiative, improving Lighthouse and Core Web Vitals metrics.</li>
+              <li>Built a custom eCommerce quotation engine integrated with Salesforce.</li>
+              <li>Automated supplier catalog imports from five external APIs, reducing manual product-update work by <strong class="metric">more than 80%</strong>.</li>
+              <li>Developed advanced product filters and multi-region localized sites for ES, FR, NL, and UK markets.</li>
+            </ul>
+          </article>
+        </li>
+
+        <!-- Role 4 -->
+        <li class="timeline-item">
+          <article class="resume-card timeline-card" aria-labelledby="exp-4-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="exp-4-title">Freelance Full-Stack Developer</h3>
+                <p class="card-org">Upwork &amp; PeoplePerHour</p>
+              </div>
+              <span class="badge">Freelance</span>
+            </header>
+            <ul class="meta-list" role="list">
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                <span><time datetime="2013-02">Feb 2013</time> – <time datetime="2023-01">Jan 2023</time></span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+                <span>Remote</span>
+              </li>
+            </ul>
+            <ul class="bullet-list" role="list">
+              <li>Delivered web applications, APIs, dashboards, CMS-based platforms, and eCommerce solutions for international clients.</li>
+              <li>Worked with React, Node.js, Python/Django, WordPress, WooCommerce, and Shopify.</li>
+              <li>Built custom integrations and business-specific web solutions from requirements through deployment.</li>
+            </ul>
+          </article>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ====================================================================
+         5. KEY PROJECTS — two-column card grid sharing the experience-card
+         language (title, badge, dates, meta, bullets, stack + link pills).
+         The third card spans both columns; duplicate any card to add more.
+         ==================================================================== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <p class="section-kicker">03 · Selected Work</p>
+        <h2 id="projects-title">Key Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="resume-card project-card" aria-labelledby="project-1-title">
+          <header class="card-head">
+            <div class="card-heading">
+              <h3 class="card-title" id="project-1-title">Founder &amp; Full-Stack Engineer</h3>
+              <p class="card-org">AdvikPrep</p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Founder</span>
+              <span class="badge badge--neutral">Part-time</span>
+            </div>
+          </header>
+          <ul class="meta-list" role="list">
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2026-04">Apr 2026</time> – Present</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+              <span>Remote</span>
+            </li>
+          </ul>
+          <ul class="bullet-list" role="list">
+            <li>Building an AI-powered certification practice-exam platform for cloud and IT professionals.</li>
+            <li>Enables users to register, take scenario-based mock exams, and receive personalized AI-generated performance insights.</li>
+            <li>Built AI-powered exam-performance analysis using Claude through Amazon Bedrock, generating insights into strengths, weaknesses, missed exam patterns, and recommended next-step actions.</li>
+            <li>Designed a provider-abstraction layer to support cost-optimized LLM alternatives, including OpenRouter.</li>
+            <li>Built the platform end to end using Next.js, Node.js, AWS, and Stripe, including user registration, mock exams, payments, digital delivery, and detailed answer explanations.</li>
+            <li>Currently supports AWS certification preparation, with planned expansion to Azure and Google Cloud certifications.</li>
+          </ul>
+          <div class="project-footer">
+            <ul class="tag-list" role="list" aria-label="Technology stack">
+              <li class="pill-label" aria-hidden="true">Stack</li>
+              <li><span class="tag">Next.js</span></li>
+              <li><span class="tag">Node.js</span></li>
+              <li><span class="tag">AWS</span></li>
+              <li><span class="tag">Stripe</span></li>
+              <li><span class="tag">Claude</span></li>
+              <li><span class="tag">Amazon Bedrock</span></li>
+              <li><span class="tag">OpenRouter</span></li>
+            </ul>
+            <div class="link-row">
+              <a class="link-pill" href="https://advikprep.com" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                advikprep.com<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="resume-card project-card" aria-labelledby="project-2-title">
+          <header class="card-head">
+            <div class="card-heading">
+              <h3 class="card-title" id="project-2-title">Founder &amp; Full-Stack Engineer</h3>
+              <p class="card-org">Adviklabs</p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Founder</span>
+              <span class="badge badge--neutral">Part-time</span>
+            </div>
+          </header>
+          <ul class="meta-list" role="list">
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2025-10">Oct 2025</time> – Present</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
+              <span>Remote</span>
+            </li>
+          </ul>
+          <ul class="bullet-list" role="list">
+            <li>Building a multi-tenant SaaS platform that serves as a product storefront, company hub, and license-management portal for WordPress plugins.</li>
+            <li>Designed the data model, authentication, API architecture, licensing workflow, admin panel, and customer dashboard.</li>
+            <li>Built REST APIs, server actions, freemium licensing, automatic license-key generation, and domain tracking.</li>
+          </ul>
+          <div class="project-footer">
+            <ul class="tag-list" role="list" aria-label="Technology stack">
+              <li class="pill-label" aria-hidden="true">Stack</li>
+              <li><span class="tag">Next.js</span></li>
+              <li><span class="tag">TypeScript</span></li>
+              <li><span class="tag">Node.js</span></li>
+              <li><span class="tag">MongoDB</span></li>
+              <li><span class="tag">NextAuth</span></li>
+              <li><span class="tag">Stripe</span></li>
+              <li><span class="tag">AWS S3</span></li>
+              <li><span class="tag">Tailwind CSS</span></li>
+              <li><span class="tag">Shadcn UI</span></li>
+            </ul>
+            <div class="link-row">
+              <a class="link-pill" href="https://adviklabs.com" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                adviklabs.com<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 (full-width feature card) -->
+        <article class="resume-card project-card project-card--wide" aria-labelledby="project-3-title">
+          <header class="card-head">
+            <div class="card-heading">
+              <h3 class="card-title" id="project-3-title">@adviklabs/react-cinematic-effects</h3>
+              <p class="card-org">Open Source <span class="org-sep" aria-hidden="true">·</span> npm package</p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Published</span>
+            </div>
+          </header>
+          <ul class="bullet-list" role="list">
+            <li>Published a tree-shakable React component library with zero runtime dependencies.</li>
+            <li>Includes SSR-safe components for Next.js and Remix, accessibility support with ARIA attributes, <code>prefers-reduced-motion</code> support, and CSS custom-property theming.</li>
+          </ul>
+          <div class="project-footer">
+            <ul class="tag-list" role="list" aria-label="Technology stack">
+              <li class="pill-label" aria-hidden="true">Stack</li>
+              <li><span class="tag">React</span></li>
+              <li><span class="tag">TypeScript</span></li>
+              <li><span class="tag">Vitest</span></li>
+              <li><span class="tag">npm</span></li>
+            </ul>
+            <div class="link-row">
+              <a class="link-pill link-pill--long" href="https://www.npmjs.com/package/@adviklabs/react-cinematic-effects" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                npmjs.com/package/@adviklabs/react-cinematic-effects<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. TECHNICAL SKILLS — grouped rows of concise skill chips.
+         Edit labels and chip text; add or remove <li class="tag"> items freely.
+         ==================================================================== -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="section-kicker">04 · Technical Details</p>
+        <h2 id="skills-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-panel">
+        <div class="skill-row">
+          <h3 class="skill-label">AI</h3>
+          <ul class="skill-tags" role="list" aria-label="AI skills">
+            <li class="tag">Claude</li>
+            <li class="tag">Amazon Bedrock</li>
+            <li class="tag">OpenRouter</li>
+            <li class="tag">GenAI Integration</li>
+            <li class="tag">AI-Powered Product Features</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Cloud &amp; DevOps</h3>
+          <ul class="skill-tags" role="list" aria-label="Cloud and DevOps skills">
+            <li class="tag">AWS Lambda</li>
+            <li class="tag">AppSync</li>
+            <li class="tag">DynamoDB</li>
+            <li class="tag">Cognito</li>
+            <li class="tag">S3</li>
+            <li class="tag">SES</li>
+            <li class="tag">CloudWatch</li>
+            <li class="tag">CDK</li>
+            <li class="tag">CloudFormation</li>
+            <li class="tag">API Gateway</li>
+            <li class="tag">IAM</li>
+            <li class="tag">Route 53</li>
+            <li class="tag">Docker</li>
+            <li class="tag">GitHub Actions</li>
+            <li class="tag">CI/CD</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Frontend</h3>
+          <ul class="skill-tags" role="list" aria-label="Frontend skills">
+            <li class="tag">React</li>
+            <li class="tag">Next.js</li>
+            <li class="tag">TypeScript</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">Tailwind CSS</li>
+            <li class="tag">Shadcn UI</li>
+            <li class="tag">HTML</li>
+            <li class="tag">CSS</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Backend</h3>
+          <ul class="skill-tags" role="list" aria-label="Backend skills">
+            <li class="tag">Node.js</li>
+            <li class="tag">Express.js</li>
+            <li class="tag">NestJS</li>
+            <li class="tag">REST APIs</li>
+            <li class="tag">GraphQL</li>
+            <li class="tag">Prisma</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Databases</h3>
+          <ul class="skill-tags" role="list" aria-label="Database skills">
+            <li class="tag">PostgreSQL</li>
+            <li class="tag">MySQL</li>
+            <li class="tag">MongoDB</li>
+            <li class="tag">DynamoDB</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Testing</h3>
+          <ul class="skill-tags" role="list" aria-label="Testing skills">
+            <li class="tag">Jest</li>
+            <li class="tag">Vitest</li>
+            <li class="tag">React Testing Library</li>
+            <li class="tag">Cypress</li>
+            <li class="tag">Playwright</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">WordPress &amp; eCommerce</h3>
+          <ul class="skill-tags" role="list" aria-label="WordPress and eCommerce skills">
+            <li class="tag">WordPress</li>
+            <li class="tag">WooCommerce</li>
+            <li class="tag">PHP</li>
+            <li class="tag">Gutenberg</li>
+            <li class="tag">Plugin Development</li>
+            <li class="tag">Headless WordPress</li>
+            <li class="tag">Shopify</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Architecture</h3>
+          <ul class="skill-tags" role="list" aria-label="Architecture skills">
+            <li class="tag">SaaS</li>
+            <li class="tag">Multi-Tenant Systems</li>
+            <li class="tag">Event-Driven Systems</li>
+            <li class="tag">Serverless</li>
+            <li class="tag">Authentication</li>
+            <li class="tag">API Design</li>
+            <li class="tag">System Design</li>
+            <li class="tag">Performance Optimization</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Payments</h3>
+          <ul class="skill-tags" role="list" aria-label="Payment skills">
+            <li class="tag">Stripe</li>
+            <li class="tag">PayPal</li>
+            <li class="tag">GoCardless</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Tools</h3>
+          <ul class="skill-tags" role="list" aria-label="Tools">
+            <li class="tag">Git</li>
+            <li class="tag">GitHub</li>
+            <li class="tag">Bitbucket</li>
+            <li class="tag">Slack</li>
+            <li class="tag">ClickUp</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <h3 class="skill-label">Performance &amp; SEO</h3>
+          <ul class="skill-tags" role="list" aria-label="Performance and SEO skills">
+            <li class="tag">Core Web Vitals</li>
+            <li class="tag">Lighthouse</li>
+            <li class="tag">Caching</li>
+            <li class="tag">Performance Optimization</li>
+            <li class="tag">Technical SEO</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. CERTIFICATIONS & EDUCATION — reverse-chronological left-rail
+         timeline. Certification nodes are filled; degree nodes are hollow
+         (add class "credential-item--degree"). Add credential links in the
+         footer as .link-pill anchors, or add an ID/honors line if needed.
+         ==================================================================== -->
+    <section id="credentials" class="section" aria-labelledby="credentials-title">
+      <div class="section-heading">
+        <p class="section-kicker">05 · Credentials</p>
+        <h2 id="credentials-title">Certifications &amp; Education</h2>
+      </div>
+
+      <ol class="credentials-timeline" role="list">
+
+        <!-- Certification 1 (in progress) -->
+        <li class="credential-item">
+          <article class="resume-card credential-card" aria-labelledby="cred-1-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="cred-1-title">AWS Certified Solutions Architect – Associate (SAA-C03)</h3>
+                <p class="card-org">Amazon Web Services</p>
+              </div>
+              <div class="badge-row">
+                <span class="badge">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"/></svg>
+                  Certification
+                </span>
+                <span class="badge badge--neutral">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>
+                  In progress
+                </span>
+              </div>
+            </header>
+            <div class="credential-footer">
+              <ul class="meta-list" role="list">
+                <li>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                  <span>Expected <time datetime="2027-06">June 2027</time></span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+        <!-- Certification 2 -->
+        <li class="credential-item">
+          <article class="resume-card credential-card" aria-labelledby="cred-2-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="cred-2-title">Claude with Amazon Bedrock</h3>
+                <p class="card-org">Anthropic Academy</p>
+              </div>
+              <div class="badge-row">
+                <span class="badge">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"/></svg>
+                  Certification
+                </span>
+              </div>
+            </header>
+            <p class="credential-summary">Integrating and deploying Claude through Amazon Bedrock, covering API implementation, tool use, RAG pipelines, agents, and production-ready applications on AWS.</p>
+            <div class="credential-footer">
+              <ul class="meta-list" role="list">
+                <li>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                  <span>Completed <time datetime="2026-11">Nov 2026</time></span>
+                </li>
+              </ul>
+              <div class="link-row">
+                <a class="link-pill" href="https://academy.claude.com/verify/82cb3e91f1032f59471a58ed7fa4ff7b" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                  Verify credential<span class="sr-only"> for Claude with Amazon Bedrock (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Certification 3 -->
+        <li class="credential-item">
+          <article class="resume-card credential-card" aria-labelledby="cred-3-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="cred-3-title">Artificial Intelligence (AI) for Management</h3>
+                <p class="card-org">IIT Madras / NPTEL / SWAYAM</p>
+              </div>
+              <div class="badge-row">
+                <span class="badge">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"/></svg>
+                  Certification
+                </span>
+              </div>
+            </header>
+            <p class="credential-summary">Completed a 12-week course covering AI fundamentals, business applications, algorithmic decision-making, human–AI collaboration, organizational AI risks, algorithmic bias, responsible AI, and AI adoption policy.</p>
+            <div class="credential-footer">
+              <ul class="meta-list" role="list">
+                <li>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                  <span>Completed <time datetime="2026-04">April 2026</time></span>
+                </li>
+              </ul>
+              <div class="link-row">
+                <a class="link-pill" href="https://nptel.ac.in/noc/E_Certificate/NOC26CS10S25780018904207243" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                  Verify credential<span class="sr-only"> for Artificial Intelligence (AI) for Management (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Certification 4 -->
+        <li class="credential-item">
+          <article class="resume-card credential-card" aria-labelledby="cred-4-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="cred-4-title">Prompt Engineering for Everyone</h3>
+                <p class="card-org">IBM / Coursera</p>
+              </div>
+              <div class="badge-row">
+                <span class="badge">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"/></svg>
+                  Certification
+                </span>
+              </div>
+            </header>
+            <p class="credential-summary">Completed training in prompt design and effective interaction with LLM-based AI systems. Covered persona, interview, chain-of-thought, and tree-of-thought prompting techniques; controlling response verbosity; and using IBM watsonx Prompt Lab.</p>
+            <div class="credential-footer">
+              <ul class="meta-list" role="list">
+                <li>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                  <span>Completed <time datetime="2025-03">March 2025</time></span>
+                </li>
+              </ul>
+              <div class="link-row">
+                <a class="link-pill" href="https://courses.cognitiveclass.ai/certificates/ade33c704aa246ffbe6bc497fced0bca" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                  Verify credential<span class="sr-only"> for Prompt Engineering for Everyone (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Degree 1 -->
+        <li class="credential-item credential-item--degree">
+          <article class="resume-card credential-card" aria-labelledby="cred-5-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="cred-5-title">Master of Computer Applications (MCA)</h3>
+                <p class="card-org">Indira Gandhi National Open University</p>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge--neutral">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>
+                  Degree
+                </span>
+              </div>
+            </header>
+            <div class="credential-footer">
+              <ul class="meta-list" role="list">
+                <li>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                  <span>Graduated <time datetime="2023">2023</time></span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+        <!-- Degree 2 -->
+        <li class="credential-item credential-item--degree">
+          <article class="resume-card credential-card" aria-labelledby="cred-6-title">
+            <header class="card-head">
+              <div class="card-heading">
+                <h3 class="card-title" id="cred-6-title">Bachelor of Computer Applications (BCA)</h3>
+                <p class="card-org">Indira Gandhi National Open University</p>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge--neutral">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>
+                  Degree
+                </span>
+              </div>
+            </header>
+            <div class="credential-footer">
+              <ul class="meta-list" role="list">
+                <li>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                  <span>Graduated <time datetime="2021">2021</time></span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+      </ol>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p><strong>Shiv Srivastava</strong> · Full-Stack Software Engineer</p>
+    <p class="no-print">Use <strong>Print / Save PDF</strong> for a clean, A4-ready copy.</p>
+  </footer>
+</div>
+
+<script>
+  // Minimal enhancement: the print button opens the browser's print dialog.
+  document.querySelectorAll('[data-print]').forEach((button) => {
+    button.addEventListener('click', () => window.print());
+  });
+</script>
+
+</body>
+</html>
