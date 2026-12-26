@@ -52,6 +52,7 @@
   --node-size: 16px;
   --timeline-gap: 56px;
   --rail-offset: 4px;
+  --font-scale: 1;
 
   --ease: cubic-bezier(.2, .65, .3, 1);
 }
@@ -62,6 +63,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  font-size: calc(100% * var(--font-scale));
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -71,7 +73,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--ink);
   background:
@@ -95,6 +97,7 @@ a:hover { color: var(--accent-deep); }
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+main:focus { outline: none; }
 
 h1, h2, h3, p, ul, ol { margin-top: 0; }
 
@@ -169,10 +172,58 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
   text-align: center;
 }
 
-.print-btn {
+.masthead-actions {
   position: absolute;
-  top: 24px;
+  top: 20px;
   right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.text-sizer {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+}
+.text-sizer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+}
+.text-sizer .size-btn { min-width: 32px; }
+.text-sizer .size-value {
+  min-width: 48px;
+  font-size: .74rem;
+  font-weight: 650;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-soft);
+}
+.text-sizer button:not(:disabled):hover { color: var(--accent-deep); background: var(--accent-soft); }
+.text-sizer .size-value:not(:disabled):hover { color: #fff; background: var(--accent); }
+.text-sizer button:disabled { opacity: .38; cursor: not-allowed; }
+
+.print-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -317,13 +368,14 @@ main { display: block; }
 }
 
 /* ==========================================================================
-   Professional summary
+   Professional summary max-width: 68ch;
    ========================================================================== */
 .summary-wrap {
   display: flex;
   flex-direction: column;
   gap: 12px;
   max-width: 68ch;
+  font-size: 1rem;
   margin: 0 auto;
   text-align: center;
 }
@@ -403,10 +455,12 @@ main { display: block; }
 
 .badge-row {
   display: flex;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
+  min-width: 0;
 }
 
 .badge {
@@ -519,7 +573,7 @@ main { display: block; }
 .timeline-item::before {
   content: "";
   position: absolute;
-  top: 26px;
+  top: 32px;
   z-index: 2;
   width: var(--node-size);
   height: var(--node-size);
@@ -539,7 +593,7 @@ main { display: block; }
 .timeline-item::after {
   content: "";
   position: absolute;
-  top: calc(26px + (var(--node-size) / 2));
+  top: calc(32px + (var(--node-size) / 2));
   z-index: 0;
   width: calc(var(--timeline-gap) / 2);
   height: 1px;
@@ -549,6 +603,29 @@ main { display: block; }
 .timeline-item:nth-child(even)::after { left: calc(-1 * (var(--timeline-gap) / 2)); }
 
 .timeline-card { z-index: 1; }
+
+/* Dated marker pill shown at the top of every timeline card, beside its node. */
+.timeline-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 4px 11px;
+  font-size: .74rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+}
+.timeline-date .icon { width: 12px; height: 12px; color: var(--accent); stroke-width: 2; }
+.timeline-item:nth-child(odd) .timeline-date { margin-left: auto; }
+.timeline-item:nth-child(even) .timeline-date { margin-right: auto; }
 
 /* ==========================================================================
    Key projects — 2-column card grid
@@ -717,7 +794,7 @@ main { display: block; }
 .credential-item::before {
   content: "";
   position: absolute;
-  top: 25px;
+  top: 26px;
   left: var(--rail-offset);
   z-index: 2;
   width: var(--node-size);
@@ -734,6 +811,7 @@ main { display: block; }
 
 .credential-card { padding: 22px 26px; }
 .credential-card .card-title { font-size: 1.14rem; }
+.credential-card .timeline-date { margin-bottom: 10px; }
 
 .credential-summary {
   margin: 11px 0 0;
@@ -748,11 +826,10 @@ main { display: block; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px 14px;
-  margin-top: 12px;
+  margin-top: 11px;
 }
-.credential-footer .meta-list { margin: 0; }
 
 .page-footer {
   display: flex;
@@ -781,8 +858,13 @@ main { display: block; }
 
   .page { padding-bottom: 32px; }
 
-  .masthead { padding: 66px 0 22px; }
-  .print-btn { top: 14px; right: 0; padding: 8px 12px; font-size: .78rem; }
+  .masthead { padding: 68px 0 22px; }
+  .masthead-actions { top: 10px; gap: 6px; }
+  .text-sizer { padding: 2px; }
+  .text-sizer button { height: 28px; padding: 0 7px; }
+  .text-sizer .size-btn { min-width: 30px; }
+  .text-sizer .size-value { min-width: 46px; }
+  .print-btn { padding: 8px 11px; font-size: .76rem; }
   .masthead h1 { font-size: clamp(2.35rem, 11vw, 3.1rem); letter-spacing: -.04em; }
   .role { margin-top: 11px; font-size: .82rem; letter-spacing: .13em; }
   .specialties { font-size: .84rem; }
@@ -823,11 +905,16 @@ main { display: block; }
   .timeline-item::before,
   .timeline-item:nth-child(odd)::before,
   .timeline-item:nth-child(even)::before {
-    top: 22px;
+    top: 28px;
     right: auto;
     left: var(--rail-offset);
   }
   .timeline-item::after { display: none; }
+  .timeline-item:nth-child(odd) .timeline-date,
+  .timeline-item:nth-child(even) .timeline-date {
+    margin-right: 0;
+    margin-left: 0;
+  }
 
   .projects-grid { grid-template-columns: 1fr; gap: 18px; }
   .project-card--wide { grid-column: auto; }
@@ -839,10 +926,8 @@ main { display: block; }
   .credentials-timeline { --rail-offset: 2px; gap: 16px; }
   .credentials-timeline::before { top: 22px; bottom: 22px; }
   .credential-item { padding-left: calc(var(--rail-offset) + var(--node-size) + 18px); }
-  .credential-item::before { top: 21px; }
   .credential-card { padding: 20px 18px; }
   .credential-card .card-title { font-size: 1.08rem; }
-  .credential-footer { justify-content: flex-start; }
 
   .page-footer {
     flex-direction: column;
@@ -851,6 +936,11 @@ main { display: block; }
     margin-top: 44px;
     padding-top: 18px;
   }
+}
+
+@media (max-width: 380px) {
+  .masthead { padding-top: 20px; }
+  .masthead-actions { position: static; justify-content: center; margin-bottom: 18px; }
 }
 
 @media (max-width: 420px) {
@@ -892,6 +982,7 @@ main { display: block; }
     --node-size: 14px;
   }
 
+  html { font-size: 100% !important; }
   html, body { background: #ffffff !important; }
 
   body {
@@ -903,7 +994,7 @@ main { display: block; }
   }
 
   .page { max-width: none; margin: 0; padding: 0; }
-  .print-btn, .skip-link, .no-print { display: none !important; }
+  .masthead-actions, .print-btn, .skip-link, .no-print { display: none !important; }
 
   /* Header */
   .masthead { padding: 0 0 8px; }
@@ -1035,7 +1126,7 @@ main { display: block; }
   .timeline-item:nth-child(odd)::before,
   .timeline-item:nth-child(even)::before,
   .credential-item::before {
-    top: 15px !important;
+    top: 8px !important;
     right: auto !important;
     left: calc(-1 * (var(--node-size) / 2) - (var(--spine-width) / 2)) !important;
     width: var(--node-size) !important;
@@ -1053,6 +1144,22 @@ main { display: block; }
   .timeline-item::after { display: none !important; }
 
   .timeline-card { padding: 8px 11px !important; }
+
+  .timeline-date,
+  .timeline-item:nth-child(odd) .timeline-date,
+  .timeline-item:nth-child(even) .timeline-date {
+    gap: 3px;
+    width: fit-content;
+    margin: 0 0 2px !important;
+    padding: 0 4px;
+    font-size: 6.5pt;
+    line-height: 1.2;
+    color: #115e59 !important;
+    background: transparent !important;
+    border: 1px solid #9ca3af !important;
+    box-shadow: none !important;
+  }
+  .timeline-date .icon { width: 8px; height: 8px; }
 
   /* Projects */
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -1094,7 +1201,7 @@ main { display: block; }
   .skill-row {
     grid-template-columns: 98px minmax(0, 1fr);
     gap: 8px;
-    padding: 3px 8px;
+    padding: 2px 8px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -1156,13 +1263,22 @@ main { display: block; }
        1. HEADER — replace name, role, and specialty line here.
        ====================================================================== -->
   <header class="masthead">
-    <button class="print-btn no-print" type="button" data-print aria-label="Print or save this resume as a PDF">
-      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>
-      <span>Print / Save PDF</span>
-    </button>
+    <div class="masthead-actions no-print">
+      <div class="text-sizer" role="group" aria-label="Adjust text size">
+        <button class="size-btn" type="button" data-font-step="-1" aria-label="Decrease text size">A−</button>
+        <button class="size-value" type="button" data-font-reset aria-label="Reset text size to default (current: 100%)">100%</button>
+        <button class="size-btn" type="button" data-font-step="1" aria-label="Increase text size">A+</button>
+      </div>
+      <button class="print-btn" type="button" data-print aria-label="Print or save this resume as a PDF">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>
+        <span>Print / Save PDF</span>
+      </button>
+      <span class="sr-only" role="status" data-font-status></span>
+    </div>
     <h1>Shiv Srivastava</h1>
     <p class="role">Full-Stack Software Engineer</p>
-    <p class="specialties" aria-label="Core technologies and focus areas">
+    <p class="specialties">
+      <span class="sr-only">Core technologies and focus areas: </span>
       <span>React</span><span class="sep" aria-hidden="true">·</span>
       <span>Next.js</span><span class="sep" aria-hidden="true">·</span>
       <span>TypeScript</span><span class="sep" aria-hidden="true">·</span>
@@ -1188,7 +1304,7 @@ main { display: block; }
     </a>
     <span class="contact-item contact-item--static">
       <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
-      +91 xxxxxx0861
+      +91 96962_XXXXX
     </span>
     <a class="contact-item" href="https://www.linkedin.com/in/shiv-srivastava" target="_blank" rel="noopener noreferrer">
       <svg class="icon icon--brand" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>
@@ -1208,7 +1324,7 @@ main { display: block; }
     </a>
   </section>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ====================================================================
          3. PROFESSIONAL SUMMARY — edit the paragraphs below.
@@ -1244,6 +1360,10 @@ main { display: block; }
         <!-- Role 1 -->
         <li class="timeline-item">
           <article class="resume-card timeline-card" aria-labelledby="exp-1-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2025-03">Mar 2025</time> – <time datetime="2025-08">Aug 2025</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="exp-1-title">Full Stack Developer</h3>
@@ -1252,10 +1372,6 @@ main { display: block; }
               <span class="badge">Freelance</span>
             </header>
             <ul class="meta-list" role="list">
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                <span><time datetime="2025-03">Mar 2025</time> – <time datetime="2025-08">Aug 2025</time></span>
-              </li>
               <li>
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
                 <span>Remote</span>
@@ -1275,6 +1391,10 @@ main { display: block; }
         <!-- Role 2 -->
         <li class="timeline-item">
           <article class="resume-card timeline-card" aria-labelledby="exp-2-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2024-03">Mar 2024</time> – <time datetime="2025-02">Feb 2025</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="exp-2-title">WordPress Developer</h3>
@@ -1283,10 +1403,6 @@ main { display: block; }
               <span class="badge">Full-time</span>
             </header>
             <ul class="meta-list" role="list">
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                <span><time datetime="2024-03">Mar 2024</time> – <time datetime="2025-02">Feb 2025</time></span>
-              </li>
               <li>
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
                 <span>Remote</span>
@@ -1304,6 +1420,10 @@ main { display: block; }
         <!-- Role 3 -->
         <li class="timeline-item">
           <article class="resume-card timeline-card" aria-labelledby="exp-3-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2023-02">Feb 2023</time> – <time datetime="2024-02">Feb 2024</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="exp-3-title">WordPress Developer</h3>
@@ -1312,10 +1432,6 @@ main { display: block; }
               <span class="badge">Full-time</span>
             </header>
             <ul class="meta-list" role="list">
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                <span><time datetime="2023-02">Feb 2023</time> – <time datetime="2024-02">Feb 2024</time></span>
-              </li>
               <li>
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
                 <span>Remote</span>
@@ -1333,6 +1449,10 @@ main { display: block; }
         <!-- Role 4 -->
         <li class="timeline-item">
           <article class="resume-card timeline-card" aria-labelledby="exp-4-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2013-02">Feb 2013</time> – <time datetime="2023-01">Jan 2023</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="exp-4-title">Freelance Full-Stack Developer</h3>
@@ -1341,10 +1461,6 @@ main { display: block; }
               <span class="badge">Freelance</span>
             </header>
             <ul class="meta-list" role="list">
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                <span><time datetime="2013-02">Feb 2013</time> – <time datetime="2023-01">Jan 2023</time></span>
-              </li>
               <li>
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
                 <span>Remote</span>
@@ -1665,6 +1781,10 @@ main { display: block; }
         <!-- Certification 1 (in progress) -->
         <li class="credential-item">
           <article class="resume-card credential-card" aria-labelledby="cred-1-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span>Expected <time datetime="2027-06">Jun 2027</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="cred-1-title">AWS Certified Solutions Architect – Associate (SAA-C03)</h3>
@@ -1681,20 +1801,16 @@ main { display: block; }
                 </span>
               </div>
             </header>
-            <div class="credential-footer">
-              <ul class="meta-list" role="list">
-                <li>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                  <span>Expected <time datetime="2027-06">June 2027</time></span>
-                </li>
-              </ul>
-            </div>
           </article>
         </li>
 
         <!-- Certification 2 -->
         <li class="credential-item">
           <article class="resume-card credential-card" aria-labelledby="cred-2-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2026-11">Nov 2026</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="cred-2-title">Claude with Amazon Bedrock</h3>
@@ -1709,12 +1825,6 @@ main { display: block; }
             </header>
             <p class="credential-summary">Integrating and deploying Claude through Amazon Bedrock, covering API implementation, tool use, RAG pipelines, agents, and production-ready applications on AWS.</p>
             <div class="credential-footer">
-              <ul class="meta-list" role="list">
-                <li>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                  <span>Completed <time datetime="2026-11">Nov 2026</time></span>
-                </li>
-              </ul>
               <div class="link-row">
                 <a class="link-pill" href="https://academy.claude.com/verify/82cb3e91f1032f59471a58ed7fa4ff7b" target="_blank" rel="noopener noreferrer">
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
@@ -1728,6 +1838,10 @@ main { display: block; }
         <!-- Certification 3 -->
         <li class="credential-item">
           <article class="resume-card credential-card" aria-labelledby="cred-3-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2026-04">Apr 2026</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="cred-3-title">Artificial Intelligence (AI) for Management</h3>
@@ -1742,12 +1856,6 @@ main { display: block; }
             </header>
             <p class="credential-summary">Completed a 12-week course covering AI fundamentals, business applications, algorithmic decision-making, human–AI collaboration, organizational AI risks, algorithmic bias, responsible AI, and AI adoption policy.</p>
             <div class="credential-footer">
-              <ul class="meta-list" role="list">
-                <li>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                  <span>Completed <time datetime="2026-04">April 2026</time></span>
-                </li>
-              </ul>
               <div class="link-row">
                 <a class="link-pill" href="https://nptel.ac.in/noc/E_Certificate/NOC26CS10S25780018904207243" target="_blank" rel="noopener noreferrer">
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
@@ -1761,6 +1869,10 @@ main { display: block; }
         <!-- Certification 4 -->
         <li class="credential-item">
           <article class="resume-card credential-card" aria-labelledby="cred-4-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2025-03">Mar 2025</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="cred-4-title">Prompt Engineering for Everyone</h3>
@@ -1775,12 +1887,6 @@ main { display: block; }
             </header>
             <p class="credential-summary">Completed training in prompt design and effective interaction with LLM-based AI systems. Covered persona, interview, chain-of-thought, and tree-of-thought prompting techniques; controlling response verbosity; and using IBM watsonx Prompt Lab.</p>
             <div class="credential-footer">
-              <ul class="meta-list" role="list">
-                <li>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                  <span>Completed <time datetime="2025-03">March 2025</time></span>
-                </li>
-              </ul>
               <div class="link-row">
                 <a class="link-pill" href="https://courses.cognitiveclass.ai/certificates/ade33c704aa246ffbe6bc497fced0bca" target="_blank" rel="noopener noreferrer">
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
@@ -1794,6 +1900,10 @@ main { display: block; }
         <!-- Degree 1 -->
         <li class="credential-item credential-item--degree">
           <article class="resume-card credential-card" aria-labelledby="cred-5-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2023">2023</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="cred-5-title">Master of Computer Applications (MCA)</h3>
@@ -1806,20 +1916,16 @@ main { display: block; }
                 </span>
               </div>
             </header>
-            <div class="credential-footer">
-              <ul class="meta-list" role="list">
-                <li>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                  <span>Graduated <time datetime="2023">2023</time></span>
-                </li>
-              </ul>
-            </div>
           </article>
         </li>
 
         <!-- Degree 2 -->
         <li class="credential-item credential-item--degree">
           <article class="resume-card credential-card" aria-labelledby="cred-6-title">
+            <p class="timeline-date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+              <span><time datetime="2021">2021</time></span>
+            </p>
             <header class="card-head">
               <div class="card-heading">
                 <h3 class="card-title" id="cred-6-title">Bachelor of Computer Applications (BCA)</h3>
@@ -1832,14 +1938,6 @@ main { display: block; }
                 </span>
               </div>
             </header>
-            <div class="credential-footer">
-              <ul class="meta-list" role="list">
-                <li>
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
-                  <span>Graduated <time datetime="2021">2021</time></span>
-                </li>
-              </ul>
-            </div>
           </article>
         </li>
 
@@ -1854,10 +1952,56 @@ main { display: block; }
 </div>
 
 <script>
-  // Minimal enhancement: the print button opens the browser's print dialog.
+(() => {
+  const root = document.documentElement;
+  const scaleSteps = [0.9, 1, 1.1, 1.2, 1.3];
+  const defaultIndex = scaleSteps.indexOf(1);
+  const storageKey = 'resume-font-scale';
+  const stepButtons = document.querySelectorAll('[data-font-step]');
+  const resetButton = document.querySelector('[data-font-reset]');
+  const status = document.querySelector('[data-font-status]');
+  let stepIndex = defaultIndex;
+
+  const apply = (announce) => {
+    const scale = scaleSteps[stepIndex];
+    const percent = Math.round(scale * 100) + '%';
+    root.style.setProperty('--font-scale', String(scale));
+    if (resetButton) {
+      resetButton.textContent = percent;
+      resetButton.setAttribute('aria-label', 'Reset text size to default (current: ' + percent + ')');
+    }
+    stepButtons.forEach((button) => {
+      const direction = Number(button.dataset.fontStep);
+      button.disabled = (direction < 0 && stepIndex === 0) || (direction > 0 && stepIndex === scaleSteps.length - 1);
+    });
+    if (announce && status) status.textContent = 'Text size ' + percent + '.';
+    try { localStorage.setItem(storageKey, String(scale)); } catch (error) {}
+  };
+
+  stepButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      stepIndex = Math.min(scaleSteps.length - 1, Math.max(0, stepIndex + Number(button.dataset.fontStep)));
+      apply(true);
+    });
+  });
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      stepIndex = defaultIndex;
+      apply(true);
+    });
+  }
+
+  try {
+    const saved = parseFloat(localStorage.getItem(storageKey));
+    if (scaleSteps.includes(saved)) stepIndex = scaleSteps.indexOf(saved);
+  } catch (error) {}
+  apply(false);
+
+  // Print buttons open the browser print dialog.
   document.querySelectorAll('[data-print]').forEach((button) => {
     button.addEventListener('click', () => window.print());
   });
+})();
 </script>
 
 </body>
